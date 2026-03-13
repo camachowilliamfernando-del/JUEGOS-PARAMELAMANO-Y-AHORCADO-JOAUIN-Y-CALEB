@@ -1,0 +1,311 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #1e2b3a; /* Azul oscuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #ecf0f1; /* Blanco */
+}
+
+.game-container {
+    background: #2c3e50; /* Azul medio */
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(52, 152, 219, 0.3);
+    width: 90%;
+    max-width: 550px;
+    text-align: center;
+    border: 1px solid #3498db; /* Azul claro */
+}
+
+h1 {
+    color: #f1c40f; /* Amarillo */
+    text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Selector de juegos */
+.game-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.game-btn {
+    background: #34495e; /* Gris azulado */
+    color: #ecf0f1;
+    padding: 12px 20px;
+    border: 2px solid #3498db;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.game-btn.active {
+    background: #3498db; /* Azul claro */
+    color: white;
+    border-color: #f1c40f; /* Amarillo */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+/* Páreme la Mano */
+#letra-display {
+    font-size: 5.5rem;
+    font-weight: bold;
+    color: #f1c40f; /* Amarillo */
+    margin: 20px auto;
+    border: 5px solid #3498db; /* Azul */
+    border-radius: 15px;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1e2b3a; /* Azul oscuro */
+    text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+    box-shadow: 0 0 25px rgba(52, 152, 219, 0.4);
+}
+
+#timer-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #e74c3c; /* Rojo (contraste) */
+    text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+    margin-bottom: 25px;
+    padding: 10px;
+    border: 2px solid #e74c3c;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.timer-low {
+    animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); box-shadow: 0 0 0px #e74c3c; }
+    to { transform: scale(1.1); box-shadow: 0 0 20px #e74c3c; }
+}
+
+.inputs-grid {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.field { margin-bottom: 18px; }
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #f1c40f; /* Amarillo */
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #3498db; /* Azul */
+    border-radius: 10px;
+    box-sizing: border-box;
+    background-color: #1e2b3a; /* Azul oscuro */
+    color: #ecf0f1; /* Blanco */
+    font-size: 1rem;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 12px rgba(52, 152, 219, 0.8);
+    border-color: #f1c40f; /* Amarillo */
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+#btn-generar {
+    background: #27ae60; /* Verde */
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+}
+
+#btn-stop {
+    background: #e74c3c; /* Rojo */
+    color: white;
+    width: 100%;
+    padding: 18px;
+    font-size: 1.4rem;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+#result-section ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+#result-section li {
+    padding: 12px;
+    border-bottom: 1px solid #34495e; /* Gris */
+    font-size: 1.1rem;
+    color: #ecf0f1;
+}
+
+.btn-reiniciar {
+    background: #3498db; /* Azul */
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    margin-top: 20px;
+}
+
+/* Estilos Ahorcado */
+#juego-ahorcado {
+    margin-top: 20px;
+}
+
+.ahorcado-title {
+    color: #f1c40f; /* Amarillo */
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.ahorcado-subtitle {
+    color: #3498db; /* Azul */
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.categoria-text {
+    color: #ecf0f1;
+    font-size: 1.2rem;
+    margin: 15px 0;
+    padding: 10px;
+    background: #34495e; /* Gris */
+    border-radius: 8px;
+}
+
+.btn-ahorcado {
+    background: #f1c40f; /* Amarillo */
+    color: #1e2b3a; /* Azul oscuro */
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: 2px solid #3498db;
+}
+
+.btn-ahorcado:hover {
+    background: #f39c12; /* Amarillo más oscuro */
+}
+
+.palabra-secreta {
+    font-size: 2.5rem;
+    letter-spacing: 10px;
+    margin: 20px 0;
+    color: #f1c40f; /* Amarillo */
+    text-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+}
+
+.letras-usadas {
+    font-size: 1.2rem;
+    color: #ecf0f1;
+    margin: 15px 0;
+    min-height: 30px;
+}
+
+.letra-incorrecta {
+    color: #e74c3c; /* Rojo */
+    font-weight: bold;
+}
+
+.teclado {
+    margin: 20px 0;
+}
+
+.teclado-fila {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.tecla {
+    width: 45px;
+    height: 45px;
+    background: #34495e; /* Gris */
+    color: #ecf0f1;
+    border: 2px solid #3498db; /* Azul */
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+.tecla:hover:not(:disabled) {
+    background: #3498db;
+    transform: translateY(-2px);
+}
+
+.tecla:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.tecla-usada {
+    background: #2c3e50;
+    border-color: #7f8c8d;
+}
+
+.ahorcado-dibujo {
+    margin: 20px 0;
+    background: #1e2b3a; /* Azul oscuro */
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.palabra-final {
+    font-size: 1.5rem;
+    color: #f1c40f; /* Amarillo */
+    margin: 15px 0;
+}
+
+.hidden { 
+    display: none; 
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 1.5rem;
+    }
+    
+    .tecla {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    .palabra-secreta {
+        font-size: 1.8rem;
+        letter-spacing: 5px;
+    }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Páreme la Mano! + Ahorcado del Hogar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>¡Páreme la Mano! ✋</h1>
+        
+        <!-- Selector de juegos -->
+        <div class="game-selector">
+            <button id="btn-pareme" class="game-btn active" onclick="mostrarJuego('pareme')">Páreme la Mano</button>
+            <button id="btn-ahorcado" class="game-btn" onclick="mostrarJuego('ahorcado')">Ahorcado del Hogar</button>
+        </div>
+
+        <!-- Juego Páreme la Mano -->
+        <div id="juego-pareme">
+            <div id="setup-section">
+                <button id="btn-generar" onclick="iniciarJuego()">Generar Letra</button>
+                <div id="letra-display">?</div>
+            </div>
+
+            <div id="game-section" class="hidden">
+                <div id="timer-display">Tiempo: 02:00</div>
+                
+                <div class="inputs-grid">
+                    <div class="field">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Apellido</label>
+                        <input type="text" id="apellido" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Ciudad o País</label>
+                        <input type="text" id="lugar" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Fruta o Color</label>
+                        <input type="text" id="objeto" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label>Cosa</label>
+                        <input type="text" id="cosa" autocomplete="off">
+                    </div>
+                </div>
+                
+                <button id="btn-stop" onclick="terminarJuego()">¡PÁREME LA MANO!</button>
+            </div>
+
+            <div id="result-section" class="hidden">
+                <h2>Resultados</h2>
+                <ul id="lista-resultados"></ul>
+                <button class="btn-reiniciar" onclick="reiniciar()">Jugar de nuevo</button>
+            </div>
+        </div>
+
+        <!-- Juego Ahorcado del Hogar -->
+        <div id="juego-ahorcado" class="hidden">
+            <h2 class="ahorcado-title">Ahorcado del Hogar 🏠</h2>
+            <p class="ahorcado-subtitle">Adivina la palabra relacionada con oficios del hogar:</p>
+            
+            <div id="ahorcado-setup">
+                <button id="btn-nueva-palabra" class="btn-ahorcado" onclick="nuevoJuegoAhorcado()">Nueva Palabra</button>
+                <div id="categoria-display" class="categoria-text">Categoría: ???</div>
+            </div>
+
+            <div id="ahorcado-game" class="hidden">
+                <div class="ahorcado-dibujo">
+                    <svg width="200" height="200" viewBox="0 0 200 200">
+                        <!-- Base -->
+                        <line x1="40" y1="180" x2="160" y2="180" stroke="#95a5a6" stroke-width="4"/>
+                        <line x1="100" y1="180" x2="100" y2="40" stroke="#95a5a6" stroke-width="4"/>
+                        <line x1="100" y1="40" x2="140" y2="40" stroke="#95a5a6" stroke-width="4"/>
+                        <line x1="140" y1="40" x2="140" y2="70" stroke="#95a5a6" stroke-width="4"/>
+                        
+                        <!-- Cabeza (visible con 1 error) -->
+                        <circle id="cabeza" cx="140" cy="85" r="15" stroke="#95a5a6" stroke-width="4" fill="none" class="hidden"/>
+                        
+                        <!-- Cuerpo (visible con 2 errores) -->
+                        <line id="cuerpo" x1="140" y1="100" x2="140" y2="140" stroke="#95a5a6" stroke-width="4" class="hidden"/>
+                        
+                        <!-- Brazos (visibles con 3 errores) -->
+                        <line id="brazo-izq" x1="140" y1="115" x2="120" y2="125" stroke="#95a5a6" stroke-width="4" class="hidden"/>
+                        <line id="brazo-der" x1="140" y1="115" x2="160" y2="125" stroke="#95a5a6" stroke-width="4" class="hidden"/>
+                        
+                        <!-- Piernas (visibles con 4 errores) -->
+                        <line id="pierna-izq" x1="140" y1="140" x2="120" y2="165" stroke="#95a5a6" stroke-width="4" class="hidden"/>
+                        <line id="pierna-der" x1="140" y1="140" x2="160" y2="165" stroke="#95a5a6" stroke-width="4" class="hidden"/>
+                        
+                        <!-- Cara (visible con 5 errores: fin del juego) -->
+                        <circle id="ojo-izq" cx="135" cy="82" r="2" fill="#95a5a6" class="hidden"/>
+                        <circle id="ojo-der" cx="145" cy="82" r="2" fill="#95a5a6" class="hidden"/>
+                        <path id="boca" d="M135 92 Q140 97, 145 92" stroke="#95a5a6" stroke-width="2" fill="none" class="hidden"/>
+                    </svg>
+                </div>
+                
+                <div id="palabra-display" class="palabra-secreta">_ _ _ _ _</div>
+                <div id="letras-usadas" class="letras-usadas">Letras usadas: </div>
+                <div class="teclado">
+                    <div class="teclado-fila">
+                        <button class="tecla" onclick="probarLetra('A')">A</button>
+                        <button class="tecla" onclick="probarLetra('B')">B</button>
+                        <button class="tecla" onclick="probarLetra('C')">C</button>
+                        <button class="tecla" onclick="probarLetra('D')">D</button>
+                        <button class="tecla" onclick="probarLetra('E')">E</button>
+                        <button class="tecla" onclick="probarLetra('F')">F</button>
+                    </div>
+                    <div class="teclado-fila">
+                        <button class="tecla" onclick="probarLetra('G')">G</button>
+                        <button class="tecla" onclick="probarLetra('H')">H</button>
+                        <button class="tecla" onclick="probarLetra('I')">I</button>
+                        <button class="tecla" onclick="probarLetra('J')">J</button>
+                        <button class="tecla" onclick="probarLetra('K')">K</button>
+                        <button class="tecla" onclick="probarLetra('L')">L</button>
+                    </div>
+                    <div class="teclado-fila">
+                        <button class="tecla" onclick="probarLetra('M')">M</button>
+                        <button class="tecla" onclick="probarLetra('N')">N</button>
+                        <button class="tecla" onclick="probarLetra('Ñ')">Ñ</button>
+                        <button class="tecla" onclick="probarLetra('O')">O</button>
+                        <button class="tecla" onclick="probarLetra('P')">P</button>
+                        <button class="tecla" onclick="probarLetra('Q')">Q</button>
+                    </div>
+                    <div class="teclado-fila">
+                        <button class="tecla" onclick="probarLetra('R')">R</button>
+                        <button class="tecla" onclick="probarLetra('S')">S</button>
+                        <button class="tecla" onclick="probarLetra('T')">T</button>
+                        <button class="tecla" onclick="probarLetra('U')">U</button>
+                        <button class="tecla" onclick="probarLetra('V')">V</button>
+                        <button class="tecla" onclick="probarLetra('W')">W</button>
+                    </div>
+                    <div class="teclado-fila">
+                        <button class="tecla" onclick="probarLetra('X')">X</button>
+                        <button class="tecla" onclick="probarLetra('Y')">Y</button>
+                        <button class="tecla" onclick="probarLetra('Z')">Z</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ahorcado-result" class="hidden">
+                <h3 id="ahorcado-mensaje"></h3>
+                <div id="palabra-final" class="palabra-final"></div>
+                <button class="btn-reiniciar" onclick="nuevoJuegoAhorcado()">Jugar de nuevo</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
